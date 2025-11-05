@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fetch Data from Express API</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin-top: 50px;
+    }
+    button {
+      padding: 10px 20px;
+      font-size: 16px;
+      cursor: pointer;
+      margin-top: 20px;
+    }
+    p {
+      font-size: 18px;
+      color: #333;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>HTML + JavaScript + Axios Example</h1>
+  <button id="fetchBtn">Fetch Data</button>
+  <p id="message">Click the button to get message from backend</p>
+
+  <!-- Axios CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+  <script>
+    const button = document.getElementById('fetchBtn');
+    const message = document.getElementById('message');
+
+    button.addEventListener('click', () => {
+      axios.get('http://localhost:5000/api/data')
+        .then(response => {
+          message.textContent = 'Message from backend: ' + response.data.message;
+        })
+        .catch(error => {
+          message.textContent = 'Error fetching data';
+          console.error(error);
+        });
+    });
+  </script>
+
+</body>
+</html>
